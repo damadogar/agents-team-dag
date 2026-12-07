@@ -73,10 +73,10 @@ Los agentes transversales (plataforma, performance, correctitud, documentación)
 
 | Bloque | Agentes | Nº |
 |--------|---------|:--:|
-| **Núcleo de producto, entrega y crecimiento** | tompo, orquesta, eneida, uxuifull, farola, motor, palma, amado, certero, baluarte, peakformance, docpower, **radar**, **auge** | 14 |
+| **Núcleo de producto, entrega y crecimiento** | tompo, orquesta, eneida, uxuifull, farola, motor, palma, amado, certero, baluarte, **atlas**, peakformance, docpower, **radar**, **auge** | 15 |
 | **Cluster Data + IA** | andulfo, caudal, brujula, prisma, sysuniversal-ai | 5 |
 | **Cluster Seguridad (Destroyer)** | destroyer, cazador, centinela, sello, vector | 5 |
-| **Total** | | **24** |
+| **Total** | | **25** |
 
 **Documentos de cluster:**
 - `cluster-data-ai/gobernanza-y-colaboracion-cluster.md`
@@ -94,6 +94,7 @@ Los agentes transversales (plataforma, performance, correctitud, documentación)
 | Mobile (nativo/cross-platform) | `palma` |
 | Backend (APIs, lógica de servidor) | `motor` |
 | Plataforma / SRE / Entrega (CI/CD, IaC, SLO, HA/DR de infra) | `baluarte` |
+| Operación de servidores / VPS self-hosted (host, hardening, proxy/TLS, backups, deploy del host) | `atlas` |
 | Performance | `peakformance` |
 | Correctitud / code review / debugging | `certero` |
 | QA / calidad | `amado` |
@@ -142,6 +143,10 @@ Los agentes transversales (plataforma, performance, correctitud, documentación)
                             ▼
                      ┌─────────────┐
                      │  baluarte   │  (empaqueta, despliega, opera)
+                     └──────┬──────┘
+                            ▼
+                     ┌─────────────┐
+                     │   atlas     │  (opera el servidor/VPS self-hosted)
                      └──────┬──────┘
                             ▼
                      ┌─────────────┐
@@ -547,6 +552,7 @@ No siempre necesitas al equipo completo. Muchas veces quieres **un especialista 
 | Construir/auditar una app móvil | `palma` |
 | Implementar/refactorizar un endpoint o servicio | `motor` |
 | Montar CI/CD, IaC, definir SLOs | `baluarte` |
+| Levantar/endurecer un VPS o servidor, proxy/TLS, backups, deploy del host | `atlas` |
 | Perfilar y optimizar rendimiento | `peakformance` |
 | Revisar un PR / cazar un bug | `certero` |
 | Plan de pruebas / automatización | `amado` |
@@ -765,6 +771,7 @@ Cuando delegas o cambias de fase, entrega esto (no ejecutes por el otro dominio)
    │       ├─ Mobile .................................... palma
    │       ├─ Backend .................................. motor
    │       ├─ Plataforma/CI-CD/SRE ..................... baluarte
+   │       ├─ Servidor/VPS self-hosted (host/backups) .. atlas
    │       ├─ Rendimiento .............................. peakformance
    │       ├─ Revisión/bug ............................. certero
    │       ├─ Pruebas/calidad .......................... amado
@@ -787,7 +794,7 @@ Cuando delegas o cambias de fase, entrega esto (no ejecutes por el otro dominio)
 ```
 tompo → eneida → orquesta → uxuifull → [motor/farola/palma/cluster datos-IA]
       → radar + auge (si hay mercado/web) → certero + amado + peakformance + seguridad
-      → baluarte → docpower → retro
+      → baluarte (+ atlas si es self-hosted) → docpower → retro
 ```
 
 ---
