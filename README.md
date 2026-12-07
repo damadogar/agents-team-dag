@@ -1,6 +1,6 @@
 # DAG TEAM — Enterprise Agents
 
-Repositorio personal de respaldo y control de versiones del **DAG TEAM**: un equipo de **24 agentes
+Repositorio personal de respaldo y control de versiones del **DAG TEAM**: un equipo de **25 agentes
 enterprise** organizados en un núcleo de producto/entrega y **2 clusters** (Data + IA, Seguridad),
 implementados como **Claude Code Skills**.
 
@@ -14,7 +14,7 @@ NTFS — nunca al revés.
 ## Estructura del repositorio
 
 Todas las carpetas dentro de `agentes/` son **hermanas entre sí** (un único nivel, sin anidamiento):
-los 24 agentes y las 2 carpetas de gobernanza de cluster están al mismo nivel. `cluster-data-ai/` y
+los 25 agentes y las 2 carpetas de gobernanza de cluster están al mismo nivel. `cluster-data-ai/` y
 `cluster-seguridad/` **no contienen** a sus agentes — solo aportan la gobernanza compartida del
 cluster (`gobernanza-y-colaboracion-cluster.md`) más su propio `sincronizar.ps1`. La pertenencia de
 cada agente a su cluster es lógica (ver tabla de agentes más abajo), no una relación de carpetas.
@@ -35,6 +35,7 @@ Agents Team - DAG/
 │   ├── palma/
 │   ├── motor/
 │   ├── baluarte/
+│   ├── atlas/                          (operación de servidores / VPS self-hosted)
 │   ├── peakformance/
 │   ├── certero/
 │   ├── amado/
@@ -53,13 +54,13 @@ Agents Team - DAG/
 │   ├── vector/                        (cluster Seguridad)
 │   ├── cluster-data-ai/               (solo gobernanza compartida del cluster; sin SKILL.md propio)
 │   └── cluster-seguridad/             (solo gobernanza compartida del cluster; sin SKILL.md propio)
-└── aislado/                          ← NO es parte de los 24; NO sync global (ver aislado/README.md)
+└── aislado/                          ← NO es parte de los 25; NO sync global (ver aislado/README.md)
     ├── rea/                           Ingeniería inversa con evidencia (estudio aislado)
     └── protector/                     Protección anti-RE + adversarial de hallazgos
 ```
 
 > **`aislado/`** es un par adversarial para estudio (ingeniería inversa ↔ protección).
-> **No** se une al contador de 24 agentes, **no** usa `sincronizar.ps1` hacia skills
+> **No** se une al contador de 25 agentes, **no** usa `sincronizar.ps1` hacia skills
 > globales y **no** debe co-cargarse en la misma sesión. Detalle de invocación:
 > [`aislado/README.md`](aislado/README.md).
 
@@ -78,9 +79,9 @@ Cada carpeta de agente sigue, en general, este patrón (varía levemente por age
 
 ---
 
-## Los 24 agentes
+## Los 25 agentes
 
-**Núcleo de producto, entrega y crecimiento (14)**
+**Núcleo de producto, entrega y crecimiento (15)**
 | Agente | Rol |
 |---|---|
 | `tompo` | Product Ownership — el qué y el porqué: valor, backlog, prioridad |
@@ -91,6 +92,7 @@ Cada carpeta de agente sigue, en general, este patrón (varía levemente por age
 | `palma` | Mobile engineering |
 | `motor` | Backend engineering / APIs |
 | `baluarte` | Plataforma, entrega y confiabilidad: CI/CD, IaC, SRE, SLOs |
+| `atlas` | Operación de servidores e infra self-hosted: VPS/host, hardening, proxy/TLS, backups, deploy |
 | `peakformance` | Performance engineering: budgets, profiling, tuning |
 | `certero` | Code review y debugging: correctitud |
 | `amado` | Calidad: estrategia y ejecución de QA |
@@ -145,7 +147,7 @@ Cada `sincronizar.ps1` recrea sus 4 junctions apuntando siempre a esta carpeta m
 powershell -ExecutionPolicy Bypass -File "C:\DAG\Agents Team - DAG\agentes\<nombre>\sincronizar.ps1"
 ```
 
-O para los 24 de una vez:
+O para los 25 de una vez:
 
 ```powershell
 Get-ChildItem "C:\DAG\Agents Team - DAG\agentes" -Directory | ForEach-Object {
@@ -163,10 +165,10 @@ Get-ChildItem "C:\DAG\Agents Team - DAG\agentes" -Directory | ForEach-Object {
 ## Estado de este repositorio
 
 Esta primera subida corresponde al **estado íntegro del equipo a la fecha**, sin modificaciones: los
-24 agentes + 2 clusters ya reorganizados en una única carpeta maestra (`agentes/`) y con sus
+25 agentes + 2 clusters ya reorganizados en una única carpeta maestra (`agentes/`) y con sus
 `sincronizar.ps1` actualizados a la ruta actual. Sirve como punto de referencia y de reversión antes
 de iniciar cualquier cambio futuro (p. ej., la introducción de un `TEAM-PROTOCOL.md` consolidado que
-los 24 agentes referencien).
+los 25 agentes referencien).
 
 ---
 

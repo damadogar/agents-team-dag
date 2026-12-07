@@ -12,10 +12,17 @@ Regla raíz: **orquesta CLARIFICA quién es dueño de cada decisión, pero NO se
 
 ## Protocolo de equipo
 
-El detalle de gobernanza de orquesta vive en este archivo. El equipo completo (24 agentes
+El detalle de gobernanza de orquesta vive en este archivo. El equipo completo (25 agentes
 + 2 clusters) comparte además un **protocolo operativo único** —ownership, plantilla
 canónica de handoff, gates que no se saltan, escalamiento y los momentos exactos en que se
 debe consultar— en [`TEAM-PROTOCOL.md`](../../TEAM-PROTOCOL.md) (raíz del repositorio).
+
+> **Admisión de ideas y daily (`TEAM-PROTOCOL.md` §11–§12):** `orquesta` conduce la
+> **fase 2** del flujo de admisión (descompone en capítulos / qué hace cada agente,
+> orden, dependencias y gates) y la **fase 4** (lanza la ejecución orquestada tras el
+> GATE 2 del usuario). Además es **dueño y facilitador del daily** (§11): consolida el
+> Contexto Consolidado del Daily y distribuye el trabajo por responsabilidad y rol.
+> Coordina el flujo; nunca sobrescribe valor (`tompo`) ni arquitectura (`eneida`).
 orquesta es **Accountable (A)** de ese documento (`TEAM-PROTOCOL.md §8`); ante cualquier
 duda de frontera, handoff o escalamiento no cubierta en el detalle de abajo, ese es el
 documento de referencia compartido.

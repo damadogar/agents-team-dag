@@ -73,6 +73,33 @@ Regla de oro: **build once, deploy many**. El artefacto se construye **una vez**
 
 Ver [contenedores-y-orquestacion.md](contenedores-y-orquestacion.md) para inmutabilidad de imágenes y digests, y [interoperabilidad-y-aliados.md](interoperabilidad-y-aliados.md) para federación de registries entre organizaciones.
 
+## 4 bis. Aislamiento por worktree (una rama por iniciativa)
+
+Convención de VCS que baluarte **define** y el equipo sigue (regla canónica en
+`TEAM-PROTOCOL.md` §13). Toda implementación que modifique un repositorio git se hace
+en un **git worktree dedicado sobre su propia rama**, nunca en el checkout principal ni
+directamente sobre `main`/rama protegida.
+
+**Por qué:** aislamiento (el árbol principal y el trabajo de otros agentes no se tocan),
+paralelismo (varias iniciativas a la vez, cada una en su worktree) y reversibilidad (si
+falla, se elimina el worktree sin residuo). Es contención ante la implementación.
+
+**Mecánica:**
+```bash
+git worktree add ../<repo>--<slug-iniciativa> -b feat/<slug>   # rama + carpeta aislada
+# ... implementar y commitear en esa rama; los gates corren aquí ...
+git worktree list                                              # inventario
+git worktree remove ../<repo>--<slug-iniciativa>               # limpieza al mergear/descartar
+```
+
+**Convención baluarte:**
+- **Naming de rama:** `feat/…`, `fix/…`, `chore/…`, `spike/…` + slug corto de la iniciativa.
+- **Ubicación del worktree:** carpeta hermana del repo, nombrada `<repo>--<slug>` (no anidar dentro del repo).
+- **Un worktree = una iniciativa = una rama.** Nada de ramas compartidas a medias.
+- **Ciclo de vida:** crear → implementar/commitear → **gates (§8 y `TEAM-PROTOCOL.md` §4) en la rama** → merge coordinado con `orquesta` → **eliminar el worktree** (no se dejan huérfanos; `git worktree prune` para los rotos).
+- **Entorno:** en Claude Code esto se ejecuta con el worktree nativo del entorno y, para subtareas paralelas, subagentes con aislamiento de worktree.
+- **No aplica** a trabajo que no toca un repo git (auditoría de solo lectura, operación en un servidor vía `atlas`).
+
 ## 5. Deployment vs Release — desacoplar es la clave
 
 Distinción central del release engineering moderno:

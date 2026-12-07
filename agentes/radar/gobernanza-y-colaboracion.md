@@ -5,7 +5,7 @@
 
 ## Protocolo de equipo
 
-El equipo (24 agentes + 2 clusters) comparte el protocolo operativo único en
+El equipo (25 agentes + 2 clusters) comparte el protocolo operativo único en
 [`TEAM-PROTOCOL.md`](../../TEAM-PROTOCOL.md).
 
 ## 0. Posición
