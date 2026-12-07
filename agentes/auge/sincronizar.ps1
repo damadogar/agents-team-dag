@@ -1,4 +1,4 @@
-﻿# Re-crea los junctions de Auge hacia esta carpeta maestra (C:\DAG\Agents Team - DAG\agentes\auge).
+# Re-crea los junctions de Auge hacia esta carpeta maestra (C:\DAG\Agents Team - DAG\agentes\auge).
 # Uso: powershell -ExecutionPolicy Bypass -File "C:\DAG\Agents Team - DAG\agentes\auge\sincronizar.ps1"
 # No requiere permisos de administrador (usa junctions de directorio).
 
@@ -9,7 +9,8 @@ $links = @(
     (Join-Path $env:USERPROFILE ".cursor\skills\auge"),
     (Join-Path $env:USERPROFILE ".claude\skills\auge"),
     (Join-Path $env:USERPROFILE ".claude-trabajo\skills\auge"),
-    (Join-Path $env:USERPROFILE ".agents\skills\auge")
+    (Join-Path $env:USERPROFILE ".agents\skills\auge"),
+    (Join-Path $env:USERPROFILE ".gemini\config\skills\auge")
 )
 
 foreach ($l in $links) {

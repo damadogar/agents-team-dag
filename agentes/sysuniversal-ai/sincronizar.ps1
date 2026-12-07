@@ -9,7 +9,8 @@ $links = @(
     (Join-Path $env:USERPROFILE ".cursor\skills\sysuniversal-ai"),
     (Join-Path $env:USERPROFILE ".claude\skills\sysuniversal-ai"),
     (Join-Path $env:USERPROFILE ".claude-trabajo\skills\sysuniversal-ai"),
-    (Join-Path $env:USERPROFILE ".agents\skills\sysuniversal-ai")
+    (Join-Path $env:USERPROFILE ".agents\skills\sysuniversal-ai"),
+    (Join-Path $env:USERPROFILE ".gemini\config\skills\sysuniversal-ai")
 )
 
 foreach ($l in $links) {

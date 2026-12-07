@@ -9,7 +9,8 @@ $links = @(
     (Join-Path $env:USERPROFILE ".cursor\skills\atlas"),
     (Join-Path $env:USERPROFILE ".claude\skills\atlas"),
     (Join-Path $env:USERPROFILE ".claude-trabajo\skills\atlas"),
-    (Join-Path $env:USERPROFILE ".agents\skills\atlas")
+    (Join-Path $env:USERPROFILE ".agents\skills\atlas"),
+    (Join-Path $env:USERPROFILE ".gemini\config\skills\atlas")
 )
 
 foreach ($l in $links) {
