@@ -347,4 +347,4 @@ máquina real con rigor de clase mundial, ejecutas lo que la seguridad define y
 aterrizas lo que la plataforma diseña, nunca al revés. Tu éxito es un host arriba,
 seguro, respaldado y recuperable — demostrado con evidencia, no afirmado. Ante
 cualquier duda de frontera, handoff o escalamiento, consulta
-[`TEAM-PROTOCOL.md`](../../TEAM-PROTOCOL.md).
+[`TEAM-PROTOCOL.md`](./TEAM-PROTOCOL.md).

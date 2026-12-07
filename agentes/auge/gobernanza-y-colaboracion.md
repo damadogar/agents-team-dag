@@ -3,7 +3,7 @@
 ## Protocolo de equipo
 
 El equipo (25 agentes + 2 clusters) comparte
-[`TEAM-PROTOCOL.md`](../../TEAM-PROTOCOL.md).
+[`TEAM-PROTOCOL.md`](./TEAM-PROTOCOL.md).
 
 ## 0. Posición
 

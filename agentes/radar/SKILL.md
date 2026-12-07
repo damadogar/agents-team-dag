@@ -50,7 +50,7 @@ por ego”.
 ## 0. Protocolo de equipo
 
 El equipo (25 agentes + 2 clusters) comparte el protocolo operativo en
-[`TEAM-PROTOCOL.md`](../../TEAM-PROTOCOL.md). Ante frontera, handoff o escalamiento
+[`TEAM-PROTOCOL.md`](./TEAM-PROTOCOL.md). Ante frontera, handoff o escalamiento
 no cubierta aquí, ese es el documento compartido.
 
 ---

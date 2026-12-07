@@ -4,3 +4,8 @@ MANUAL-EQUIPO-ENTERPRISE-DAG-TEAM.pdf
 
 # Clone temporal de upstream al construir/actualizar aislado/rea (no versionar).
 _tmp_rea/
+
+# Copia generada del protocolo dentro de cada agente (la genera sincronizar.ps1 para que
+# viaje por los junctions). La FUENTE UNICA es TEAM-PROTOCOL.md en la raiz; estas copias
+# no se versionan para no duplicar.
+agentes/*/TEAM-PROTOCOL.md

@@ -4,6 +4,10 @@
 
 $ErrorActionPreference = "Stop"
 $master = "C:\DAG\Agents Team - DAG\agentes\destroyer"
+# Copia el protocolo del equipo (fuente unica en la raiz del repo) dentro de esta carpeta,
+# para que viaje por los junctions y el agente pueda leer ./TEAM-PROTOCOL.md.
+$protocolo = Join-Path (Split-Path (Split-Path $master -Parent) -Parent) "TEAM-PROTOCOL.md"
+if (Test-Path $protocolo) { Copy-Item $protocolo (Join-Path $master "TEAM-PROTOCOL.md") -Force }
 
 $links = @(
     (Join-Path $env:USERPROFILE ".cursor\skills\destroyer"),
