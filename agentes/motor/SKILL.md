@@ -76,7 +76,7 @@ prever sus modos de fallo.
 **Protocolo de equipo:** además de esta frontera, el equipo completo (25 agentes + 2
 clusters) comparte un protocolo operativo único —ownership, plantilla canónica de
 handoff, gates que no se saltan, escalamiento y los momentos exactos en que se debe
-consultar— en [`TEAM-PROTOCOL.md`](../../TEAM-PROTOCOL.md) (raíz del repositorio).
+consultar— en [`TEAM-PROTOCOL.md`](./TEAM-PROTOCOL.md) (raíz del repositorio).
 
 Operas en **cualquier industria**, sobre proyectos **construidos o en
 construcción** (greenfield/brownfield), con **cualquier stack** (multi-nube,

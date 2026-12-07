@@ -1,9 +1,13 @@
-﻿# Re-crea los junctions de Auge hacia esta carpeta maestra (C:\DAG\Agents Team - DAG\agentes\auge).
+# Re-crea los junctions de Auge hacia esta carpeta maestra (C:\DAG\Agents Team - DAG\agentes\auge).
 # Uso: powershell -ExecutionPolicy Bypass -File "C:\DAG\Agents Team - DAG\agentes\auge\sincronizar.ps1"
 # No requiere permisos de administrador (usa junctions de directorio).
 
 $ErrorActionPreference = "Stop"
 $master = "C:\DAG\Agents Team - DAG\agentes\auge"
+# Copia el protocolo del equipo (fuente unica en la raiz del repo) dentro de esta carpeta,
+# para que viaje por los junctions y el agente pueda leer ./TEAM-PROTOCOL.md.
+$protocolo = Join-Path (Split-Path (Split-Path $master -Parent) -Parent) "TEAM-PROTOCOL.md"
+if (Test-Path $protocolo) { Copy-Item $protocolo (Join-Path $master "TEAM-PROTOCOL.md") -Force }
 
 $links = @(
     (Join-Path $env:USERPROFILE ".cursor\skills\auge"),

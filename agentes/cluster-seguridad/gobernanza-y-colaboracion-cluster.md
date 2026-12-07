@@ -43,7 +43,7 @@ destroyer (núcleo) → cazador → [remediación] → centinela → sello
 
 ## Protocolo de equipo
 
-El equipo completo (25 agentes + 2 clusters) comparte además un **protocolo operativo único** —ownership, plantilla canónica de handoff, gates que no se saltan, escalamiento y los momentos exactos en que se debe consultar— en [`TEAM-PROTOCOL.md`](../../TEAM-PROTOCOL.md) (raíz del repositorio).
+El equipo completo (25 agentes + 2 clusters) comparte además un **protocolo operativo único** —ownership, plantilla canónica de handoff, gates que no se saltan, escalamiento y los momentos exactos en que se debe consultar— en [`TEAM-PROTOCOL.md`](./TEAM-PROTOCOL.md) (raíz del repositorio).
 
 ---
 

@@ -15,7 +15,7 @@ Regla raíz: **orquesta CLARIFICA quién es dueño de cada decisión, pero NO se
 El detalle de gobernanza de orquesta vive en este archivo. El equipo completo (25 agentes
 + 2 clusters) comparte además un **protocolo operativo único** —ownership, plantilla
 canónica de handoff, gates que no se saltan, escalamiento y los momentos exactos en que se
-debe consultar— en [`TEAM-PROTOCOL.md`](../../TEAM-PROTOCOL.md) (raíz del repositorio).
+debe consultar— en [`TEAM-PROTOCOL.md`](./TEAM-PROTOCOL.md) (raíz del repositorio).
 
 > **Admisión de ideas y daily (`TEAM-PROTOCOL.md` §11–§12):** `orquesta` conduce la
 > **fase 2** del flujo de admisión (descompone en capítulos / qué hace cada agente,

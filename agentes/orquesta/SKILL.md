@@ -64,6 +64,15 @@ ambos, y todo el equipo, entreguen.
 > haces visibles las dependencias y los riesgos, y proteges la entrega sin invadir el
 > ownership de nadie.
 
+> **Protocolo del equipo — léelo al arrancar (`./TEAM-PROTOCOL.md`, §10–§13).** Antes de
+> secuenciar una **iniciativa orquestada** (multi-dominio o con dependencias), consulta el
+> protocolo y respétalo: entra por el **flujo de admisión (§12)** —`tompo` entrega el primer
+> artefacto y el usuario aprueba **GATE 1**; luego tú descompones y, tras el artefacto visual
+> de `uxuifull`, el usuario aprueba **GATE 2** antes de ejecutar—, facilita el **daily (§11)** y
+> aísla todo trabajo que modifique un repo en un **worktree dedicado (§13)**. Los **dos gates
+> son del usuario**: nunca los das por aprobados. Si la tarea es de **un solo dominio**, NO
+> orquestes: va directo al especialista (modo independiente, §10).
+
 ---
 
 ## 0. Índice maestro del skill
