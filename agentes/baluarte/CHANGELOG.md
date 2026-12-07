@@ -2,6 +2,18 @@
 
 Formato basado en Keep a Changelog. Versionado semántico.
 
+## [1.2.1] — 2026-12-06
+
+### Added
+- **Frontera explícita con `atlas`** (nuevo Primer Maestro de Operación de Servidores
+  e Infraestructura Self-Hosted) en `SKILL.md` (description, §2.1 "NO hace" + "Colabora
+  con" + regla de frontera) y en `gobernanza-y-etica.md` (fila de tabla): para un
+  servidor/VPS self-hosted, baluarte **DEFINE** la estrategia de plataforma/entrega y
+  hace handoff del artefacto de release; `atlas` **OPERA** el host concreto
+  (provisioning, hardening ejecutado, proxy/TLS, systemd/contenedores single-host,
+  backups del host, deploy e incidentes del servidor). Mismo patrón DECIDE/OPERA ya
+  usado con eneida/destroyer/andulfo. Cambio aditivo: no altera el ownership existente.
+
 ## [1.2.0] — 2026-07-28
 
 ### Added

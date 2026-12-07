@@ -3,7 +3,7 @@
 <img src="assets/dag-team-logo.png" alt="DAG TEAM" width="150" />
 
 # DAG TEAM — Guía Rápida (1 página)
-**24 agentes enterprise · 2 clusters gobernados**
+**25 agentes enterprise · 2 clusters gobernados**
 
 </div>
 
@@ -16,9 +16,9 @@
 
 ---
 
-### Los 24 agentes en una línea
+### Los 25 agentes en una línea
 
-**Núcleo de producto, entrega y crecimiento (14)**
+**Núcleo de producto, entrega y crecimiento (15)**
 - `tompo` — El qué y el porqué: valor, backlog, prioridad.
 - `orquesta` — Quién/cuándo/en qué orden: coordina y desatasca.
 - `eneida` — Arquitectura, contratos y ADRs con trade-offs.
@@ -27,6 +27,7 @@
 - `palma` — Mobile.
 - `motor` — Backend / APIs.
 - `baluarte` — CI/CD, IaC, SRE, SLOs, entrega y confiabilidad.
+- `atlas` — Operación del servidor/VPS self-hosted: provisioning, hardening, proxy/TLS, backups, deploy del host.
 - `peakformance` — Rendimiento: budgets, profiling, tuning.
 - `certero` — Correctitud: code review y debugging.
 - `amado` — Calidad: estrategia y ejecución de pruebas.

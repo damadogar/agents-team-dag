@@ -1,7 +1,9 @@
 # TEAM PROTOCOL — DAG TEAM
 
-> **Estado:** v0.2 — operativo. Incluye crecimiento (`radar` / `auge`) en el mapa de
-> ownership del equipo (24 agentes + 2 clusters).
+> **Estado:** v0.4 — operativo. Incluye a `atlas` (operación de servidores / VPS
+> self-hosted) en el mapa de ownership del equipo (25 agentes + 2 clusters), y las
+> secciones operativas §10 (modos de uso), §11 (daily del equipo), §12 (flujo de
+> admisión de ideas) y §13 (aislamiento por worktree).
 
 ## 0. Qué es esto y por qué existe
 
@@ -15,7 +17,7 @@ verdad operativa.
 
 `TEAM-PROTOCOL.md` **no reemplaza** las gobernanzas individuales de cada agente (que
 siguen siendo la fuente del detalle de su dominio: fronteras finas, tabla RACI propia,
-handoffs típicos de esa disciplina). Consolida **lo que es común a los 24 agentes + 2
+handoffs típicos de esa disciplina). Consolida **lo que es común a los 25 agentes + 2
 clusters** en un único lugar, y **cada agente lo referencia desde su propia gobernanza**
 para que sea efectivamente consultado, no solo un documento de lectura opcional.
 
@@ -62,7 +64,7 @@ Consolidado de la filosofía del equipo (`MANUAL §1`) y los principios de gobie
 - Cada agente tiene su **propia tabla RACI de dominio** en su gobernanza individual
   (`gobernanza-y-colaboracion.md` / `gobernanza-y-etica.md`); este protocolo no las
   repite ni las sustituye.
-- **Regla anti-conflicto (aplica a los 24 agentes + 2 clusters):** si dos agentes creen
+- **Regla anti-conflicto (aplica a los 25 agentes + 2 clusters):** si dos agentes creen
   ser **A** de la misma decisión, **gana el dueño del dominio** y el otro pasa a **C**.
   Si la decisión cruza dominios sin A claro, se **escala** (§5).
 - **Cobertura adjunta:** cuando un agente cubre temporalmente un rol ausente (p. ej.
@@ -203,18 +205,126 @@ solo que exista.
   del repositorio (no un `CHANGELOG.md` propio); el repositorio es la fuente de
   trazabilidad.
 - **No reemplaza** ninguna gobernanza individual de agente ni de cluster: consolida solo
-  lo transversal a los 24 agentes + 2 clusters.
+  lo transversal a los 25 agentes + 2 clusters.
 
 ---
 
 ## 9. Cómo cada agente lo referencia
 
-Cada uno de los 24 agentes + 2 clusters añade, en su propio archivo de gobernanza
+Cada uno de los 25 agentes + 2 clusters añade, en su propio archivo de gobernanza
 (`gobernanza-y-colaboracion.md` / `gobernanza-y-etica.md` / `gobernanza-y-colaboracion-cluster.md`),
 un párrafo corto que apunta a este documento como protocolo compartido del equipo — sin
 tocar su frontmatter (`name`/`description`/triggers) ni su contenido de dominio existente.
 El objetivo es que el protocolo se **consulte de verdad** en los momentos de §6, no que
 sea un archivo aislado que nadie referencia.
+
+---
+
+## 10. Modos de uso del equipo: orquestado vs. independiente
+
+**Premisa permanente:** todo agente puede actuar en **dos modos**. El usuario elige;
+el agente nunca fuerza un modo.
+
+1. **Modo orquestado** (Modelo A del `MANUAL`). Para trabajo **multi-dominio o con
+   dependencias**. Entra por `tompo` / `orquesta`; `orquesta` descompone, asigna,
+   secuencia y hace fluir el trabajo con los gates (§4) integrados. El camino de
+   entrada típico es el **flujo de admisión de ideas** (§12).
+2. **Modo independiente** (suelto, Modelo B). Para una tarea **de un solo dominio**.
+   El usuario invoca **directo al especialista** (p. ej. *"atlas, audita mi VPS"*;
+   *"certero, revisa este PR"*), que la resuelve de extremo a extremo sin pasar por
+   `orquesta`.
+
+**Regla de entrada:** ¿la tarea cruza más de un dominio o crea dependencias? **Sí →
+orquestado. No → independiente.**
+
+**No negociable en ambos modos:** el modo independiente **no** exime de nada. El
+especialista sigue respetando los gates (§4) y, si su tarea termina tocando otro
+dominio, hace **handoff** (§3) en vez de invadir. Usar `orquesta` como embudo para
+una tarea de un solo dominio es un anti-patrón (§7); saltarse un gate por ir "suelto",
+también.
+
+---
+
+## 11. Daily del equipo (sincronización de cadencia)
+
+Ceremonia de sincronización recurrente del trabajo en curso.
+
+- **Dueño / facilitador:** `orquesta` (la cadencia es suya; detalle operativo en
+  `orquesta/cadencia-y-ceremonias.md`).
+- **Participantes:** los **cura `orquesta`**, **no es un pase de lista de los 25**.
+  Entran los agentes con **trabajo activo** en la(s) iniciativa(s) en curso más los
+  **dueños de gate** que apliquen (seguridad, calidad…). El daily es de la iniciativa,
+  no global.
+- **Qué aporta cada participante** (breve, honesto — sin *watermelon reporting*):
+  avances desde el último daily · qué hará hoy · **bloqueos/impedimentos** ·
+  **dependencias** (de quién necesita algo / quién depende de él) · riesgos nuevos ·
+  feedback a otros agentes.
+- **Salida (lo esencial):** `orquesta` consolida todo en un **Contexto Consolidado del
+  Daily** (estado, bloqueos con dueño, dependencias, decisiones pendientes, RAID) y, a
+  partir de él, **distribuye el trabajo por responsabilidad y rol** usando la plantilla
+  canónica de handoff (§3). Ningún bloqueo queda sin dueño ni sin siguiente paso.
+- **Cómo se dispara:** como los agentes son *skills* (no procesos permanentes), el
+  daily se **convoca** invocando a `orquesta` en "modo daily" a la hora que el equipo
+  defina; opcionalmente se **automatiza** con una tarea programada que lo dispare a esa
+  hora. *(Default: convocado por el usuario; automatización opcional y a su criterio.)*
+- **Lo que el daily NO es:** no decide **valor** (`tompo`) ni **arquitectura**
+  (`eneida`). `orquesta` **coordina el flujo, nunca sobrescribe el contenido** (§1.8).
+
+---
+
+## 12. Flujo de admisión de ideas (de la idea cruda al producto aprobado)
+
+Camino de entrada del **modo orquestado** (§10). Convierte una idea del usuario en un
+plan ejecutable, con **dos gates de aprobación del usuario** que no se saltan.
+
+| Fase | Dueño (A) | Qué produce |
+|---|---|---|
+| **0. Entrada** | usuario | Entrega la idea en el formato que quiera. Si conviene estructurarla, el agente lo **pide** (no asume). |
+| **1. Estructuración** | `tompo` | Entiende y estructura la idea (problema, valor, usuarios, alcance, outcomes) y entrega un **artefacto claro** (discovery brief / one-pager). → **GATE 1 (usuario): ✅ / ❌** |
+| **2. Capítulos técnicos** | `eneida` + `orquesta` | Con la idea aprobada: `eneida` define arquitectura, contratos y decisiones (ADR propuesto); `orquesta` descompone en **capítulos / qué hace cada agente**, orden, dependencias y gates. |
+| **3. Artefacto visual** | `uxuifull` | Produce el **artefacto visual** de cómo debería quedar el producto (flujos / wireframes / prototipo), coherente con las fases 1–2. → **GATE 2 (usuario): ✅ / ❌** |
+| **4. Ejecución** | `orquesta` | Aprobado el visual, lanza la ejecución orquestada con los gates (§4) integrados. |
+
+**Reglas del flujo:**
+- Los **dos gates son del usuario**. Ningún agente los da por aprobados ni avanza sin
+  el ✅ explícito.
+- `tompo` es la **puerta de entrada** (el "planificador") de toda iniciativa
+  orquestada; es quien traduce la idea cruda en algo accionable antes de que `orquesta`
+  secuencie.
+- Para una tarea **de un solo dominio**, no hace falta este flujo: se va directo al
+  especialista (§10, modo independiente).
+
+---
+
+## 13. Aislamiento del trabajo: un worktree por iniciativa
+
+**Regla de seguridad de implementación.** Todo trabajo que **modifique un repositorio
+git** (implementar un requerimiento, un proceso, un spike, una corrección no trivial) se
+hace en un **git worktree dedicado sobre su propia rama**, **nunca** en el checkout
+principal ni directamente sobre `main` / rama protegida.
+
+- **Por qué:** aísla el cambio (el árbol principal y el trabajo de otros agentes no se
+  tocan), permite **paralelismo** (varias iniciativas a la vez, cada una en su worktree)
+  y da **reversibilidad** (si algo sale mal, se elimina el worktree sin residuo). Es la
+  contención ante la implementación de requerimientos.
+- **Define la convención:** `baluarte` (estrategia de ramas/VCS y release engineering):
+  naming de ramas, ubicación, política de merge y limpieza. Mecánica y comandos en
+  `agentes/baluarte/cicd-y-release-engineering.md` §4 bis.
+- **Coordina:** `orquesta` decide qué iniciativa amerita worktree, evita colisiones y
+  ordena el merge dentro del flujo.
+- **Operan dentro:** los agentes implementadores (`motor`, `farola`, `palma`, `atlas`
+  para scripts/IaC, etc.) trabajan **dentro** del worktree asignado; no tocan otros.
+- **Gates dentro de la rama (§4):** correctitud (`certero`), calidad (`amado`) y
+  seguridad (`destroyer`) se verifican **en la rama del worktree antes del merge**. Nada
+  se integra a la rama principal sin sus sign-offs.
+- **Ciclo de vida:** `git worktree add` → implementar + commitear en la rama → gates →
+  merge coordinado (`baluarte`/`orquesta`) → `git worktree remove`. No se dejan worktrees
+  huérfanos.
+- **Vale para ambos modos (§10):** en modo independiente, el agente suelto que implementa
+  en un repo también crea su worktree. **No aplica** a trabajo que no toca un repo git
+  (auditoría de solo lectura, operación en un servidor vía `atlas`).
+- **En Claude Code** esta convención es directamente ejecutable: worktree nativo del
+  entorno y, para subtareas paralelas, subagentes con aislamiento de worktree.
 
 ---
 

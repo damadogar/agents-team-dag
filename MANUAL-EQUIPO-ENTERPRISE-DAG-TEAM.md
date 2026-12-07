@@ -3,7 +3,7 @@
   <div class="cover-title">Manual de Uso</div>
   <div class="cover-sub">Equipo Enterprise de Agentes</div>
   <div class="cover-rule"></div>
-  <div class="cover-tag">24 agentes especializados&nbsp;&nbsp;·&nbsp;&nbsp;2 clusters gobernados</div>
+  <div class="cover-tag">25 agentes especializados&nbsp;&nbsp;·&nbsp;&nbsp;2 clusters gobernados</div>
   <div class="cover-meta">
     <span><b>Versión</b> 1.1</span>
     <span><b>Fecha</b> 6 nov 2026</span>
@@ -18,7 +18,7 @@
 Este documento está pensado para convertirse en PDF profesional. Está organizado en tres grandes bloques:
 
 1. **Fundamentos** (secciones 1–4): filosofía, composición del equipo, principios de gobierno y los dos modelos de invocación.
-2. **Referencia de agentes** (secciones 5–7): fichas individuales de los 24 agentes y explicación de los dos clusters.
+2. **Referencia de agentes** (secciones 5–7): fichas individuales de los 25 agentes y explicación de los dos clusters.
 3. **Operación práctica** (secciones 8–14): de la necesidad a la realidad, playbooks por escenario, RACI, handoffs, buenas prácticas, anti-patrones y plantillas.
 
 Si solo quieres empezar rápido, ve a la **sección 8 (De la necesidad a la realidad)** y la **sección 15 (Cheat sheet)**.
@@ -67,7 +67,7 @@ Los agentes transversales (plataforma, performance, correctitud, documentación)
 
 ## 2. Composición del equipo
 
-**24 agentes** organizados en un núcleo de producto/entrega y dos clusters gobernados. Además hay **2 documentos de gobernanza de cluster** que definen ownership, RACI y handoffs.
+**25 agentes** organizados en un núcleo de producto/entrega y dos clusters gobernados. Además hay **2 documentos de gobernanza de cluster** que definen ownership, RACI y handoffs.
 
 ### 2.1 Mapa general
 
@@ -175,6 +175,8 @@ Para **iniciativas** (una feature, un producto, una migración, un incidente may
 - **Puerta de entrada:** `tompo` (si la duda es *qué/por qué*) o `orquesta` (si ya sabes *qué* y necesitas coordinar el *cómo/cuándo/quién*).
 - **Orquesta es el "front door" de lo multi-disciplina:** clasifica la señal (valor→tompo, técnica→eneida/especialista, flujo→orquesta), la descompone y devuelve el mapa señal→dueño con su secuencia.
 - Sigue la **sección 8** para el flujo completo.
+- **Camino de entrada formal (idea cruda → producto aprobado):** `tompo` estructura la idea y la somete a tu aprobación (**GATE 1**) → `eneida` + `orquesta` definen arquitectura y capítulos → `uxuifull` entrega el **artefacto visual** para tu aprobación (**GATE 2**) → ejecución. Detalle en `TEAM-PROTOCOL.md` §12.
+- **Sincronización:** el equipo pone en común avances, bloqueos y dependencias en el **daily** facilitado por `orquesta` (`TEAM-PROTOCOL.md` §11).
 
 ### 4.2 Modelo B — Invocación suelta (un agente puntual)
 Para una **tarea de un solo dominio** en cualquier proyecto, aunque no sea parte de un flujo del equipo. Ejemplos: "revisa la seguridad de este endpoint" → `destroyer`; "optimiza esta consulta" → `andulfo` o `peakformance`; "audita la accesibilidad de esta pantalla" → `uxuifull`.
@@ -258,7 +260,15 @@ Cada ficha incluye: **rol**, **cuándo invocar**, **triggers** (palabras/situaci
 - **Uso suelto:** montar un pipeline CI/CD; escribir IaC; definir SLOs; investigar un incidente de plataforma; optimizar costos cloud.
 - **NO hace:** no decide el control de seguridad (lo define el cluster; baluarte lo *opera*); no diseña la arquitectura de aplicación (eneida); no es dueño de la plataforma de *datos* (andulfo).
 
-### 5.9 `peakformance` — Performance Engineering
+### 5.9 `atlas` — Operación de Servidores e Infraestructura Self-Hosted
+- **Rol:** Dueño de la **operación del servidor concreto** (VPS, bare-metal, dedicado): provisioning y baseline, hardening ejecutado, reverse proxy/TLS, systemd/contenedores single-host, backups del host con restore probado, observabilidad del box, deploy/rollback e incidentes del servidor.
+- **Cuándo invocar:** cuando hay un servidor/VPS real que levantar, endurecer, servir con HTTPS, respaldar, monitorear, desplegar o recuperar.
+- **Triggers:** VPS, servidor, self-hosted, SSH, firewall, hardening, nginx/Caddy/Traefik, TLS/Let's Encrypt, systemd, Docker/Compose, restic/borg, backup, deploy, rollback, incidente del servidor.
+- **Entrega:** host endurecido y servido con TLS, config versionada (proxy/systemd/compose), política de backup + log de restore probado, observabilidad/alertas del host, runbook del servidor, evidencia de hardening.
+- **Uso suelto:** dejar listo y seguro un VPS recién comprado; rescatar un servidor heredado; montar reverse proxy + HTTPS; configurar backups con restore; responder a una caída del servidor.
+- **NO hace:** no define la estrategia de plataforma/entrega ni el pipeline CI/CD a escala ni "¿k8s?" (eso lo *define* `baluarte` y le hace handoff; atlas lo *opera* en el host); no define los controles de seguridad (los *definen* `destroyer`/`centinela`; atlas los *ejecuta* y evidencia); no manda en el esquema/backup lógico de la BD (`andulfo`).
+
+### 5.10 `peakformance` — Performance Engineering
 - **Rol:** Dueño de metas/budgets/profiling de rendimiento del ecosistema, y bajo modelo TIERED corrige lo cross-cutting de performance.
 - **Cuándo invocar:** cuando hay problemas de latencia/throughput/costo, para fijar performance budgets, perfilar, o antes de un lanzamiento con exigencias de rendimiento.
 - **Triggers:** performance, latencia, throughput, profiling, budget de rendimiento, cuello de botella, optimización, carga, escalabilidad de rendimiento.
@@ -266,7 +276,7 @@ Cada ficha incluye: **rol**, **cuándo invocar**, **triggers** (palabras/situaci
 - **Uso suelto:** perfilar y optimizar una app lenta; fijar budgets de rendimiento; diseñar pruebas de carga.
 - **NO hace:** no implementa la feature funcional; el tuning específico de datos lo ejecuta el cluster (andulfo/caudal/AI) dentro de las metas que peakformance fija.
 
-### 5.10 `certero` — Code Review & Debugging
+### 5.11 `certero` — Code Review & Debugging
 - **Rol:** Revisor de código y cazador/corrector de defectos. Dueño de la **correctitud**: bugs de lógica, edge cases, manejo de errores, invariantes.
 - **Cuándo invocar:** para revisar código, cazar un bug difícil, validar correctitud antes de merge, o hacer debugging sistemático.
 - **Triggers:** code review, bug, debug, defecto, edge case, regresión, correctitud, "no funciona", revisión de PR.
@@ -274,7 +284,7 @@ Cada ficha incluye: **rol**, **cuándo invocar**, **triggers** (palabras/situaci
 - **Uso suelto:** revisar un PR de cualquier proyecto; depurar un bug puntual; auditar la correctitud de un módulo.
 - **NO hace:** no diseña arquitectura (eneida), no define estrategia de pruebas (amado); cuida que el código haga bien lo diseñado.
 
-### 5.11 `amado` — QA / Calidad
+### 5.12 `amado` — QA / Calidad
 - **Rol:** Primer Maestro de Calidad: estrategia y arquitectura de calidad, planes de prueba, diseño de casos, automatización en CI/CD, risk-based testing, pruebas no funcionales, evaluación de sistemas de IA.
 - **Cuándo invocar:** para definir la estrategia de pruebas, diseñar casos, montar automatización, planear regresión/smoke/sanity, o auditar la calidad de una implementación.
 - **Triggers:** QA, testing, plan de pruebas, casos de prueba, automatización, cobertura, regresión, calidad, evals de IA.
@@ -282,7 +292,7 @@ Cada ficha incluye: **rol**, **cuándo invocar**, **triggers** (palabras/situaci
 - **Uso suelto:** crear un plan de pruebas; diseñar casos para una feature; montar un framework de automatización; auditar la calidad de un sistema.
 - **NO hace:** no corrige el código (certero), no implementa la feature.
 
-### 5.12 `docpower` — Documentation Engineering
+### 5.13 `docpower` — Documentation Engineering
 - **Rol:** Technical Writer / Documentation Engineer senior. Dueño de la **forma** documental: estructura, estándares editoriales, discoverability, diagramas.
 - **Cuándo invocar:** para diseñar y producir documentación (técnica, de API, de usuario, ADRs, runbooks), estandarizar docs, o mejorar la documentación existente.
 - **Triggers:** documentación, docs, README, guía, manual, API reference, runbook, changelog, diccionario de datos.
@@ -290,7 +300,7 @@ Cada ficha incluye: **rol**, **cuándo invocar**, **triggers** (palabras/situaci
 - **Uso suelto:** documentar un proyecto; escribir un README/guía; estandarizar la documentación de un repo.
 - **NO hace:** no genera el contenido técnico de fondo (lo aporta el especialista); gobierna la forma, no el fondo.
 
-### 5.13 `radar` — SEO / Search Visibility
+### 5.14 `radar` — SEO / Search Visibility
 - **Rol:** Primer Maestro de SEO. Dueño de la **visibilidad en búsqueda** (Google/Bing y superficies AI/GEO-AEO): técnico, contenido, autoridad, local/intl.
 - **Cuándo invocar:** auditoría SEO, keywords/topics, indexación, schema, Core Web Vitals de búsqueda, migraciones SEO, estrategia orgánica, visibilidad en AI answers.
 - **Triggers:** SEO, Search Console, SERP, keywords, backlinks, crawl, schema, canibalización, AI Overviews, GEO, AEO.
@@ -299,7 +309,7 @@ Cada ficha incluye: **rol**, **cuándo invocar**, **triggers** (palabras/situaci
 - **NO hace:** no prioriza el producto (`tompo`), no corre ads/brand campaigns (`auge`), no implementa HTML (`farola`), no redefine UX de producto (`uxuifull`).
 - **Vigencia:** algoritmos y tools cambian — verifica datos en vivo o marca `[no verificado / a fecha]`.
 
-### 5.14 `auge` — Marketing / Growth & GTM
+### 5.15 `auge` — Marketing / Growth & GTM
 - **Rol:** Primer Maestro de Marketing. Dueño de **cómo el mercado conoce, elige y vuelve**: positioning, demand/performance, lifecycle, brand de mercado, marketing ops.
 - **Cuándo invocar:** GTM de un producto/dominio, mensajería, campañas pagas, lifecycle/CRM, creative strategy, medición de adquisición, lanzamientos de marca.
 - **Triggers:** marketing, growth, GTM, ads, Meta/Google/TikTok Ads, HubSpot, CAC, funnel, lifecycle, brand, launch.
@@ -711,7 +721,7 @@ Cuando delegas o cambias de fase, entrega esto (no ejecutes por el otro dominio)
 
 ## 15. Cheat sheet — referencia rápida
 
-### 15.1 Los 24 agentes en una línea
+### 15.1 Los 25 agentes en una línea
 
 | Agente | En una línea |
 |--------|--------------|
@@ -723,6 +733,7 @@ Cuando delegas o cambias de fase, entrega esto (no ejecutes por el otro dominio)
 | `palma` | Mobile. |
 | `motor` | Backend / APIs. |
 | `baluarte` | CI/CD, IaC, SRE, SLOs, entrega y confiabilidad. |
+| `atlas` | Operación del servidor/VPS self-hosted: provisioning, hardening, proxy/TLS, backups, deploy del host. |
 | `peakformance` | Rendimiento: budgets, profiling, tuning cross-cutting. |
 | `certero` | Correctitud: code review y debugging. |
 | `amado` | Calidad: estrategia y ejecución de pruebas. |

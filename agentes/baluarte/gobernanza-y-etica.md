@@ -6,7 +6,7 @@ Este satélite define **qué gobierna baluarte y cómo**, y el marco ético con 
 
 ## Protocolo de equipo
 
-El equipo completo (24 agentes + 2 clusters) comparte un **protocolo operativo único** —ownership, plantilla canónica de handoff, gates que no se saltan, escalamiento y los momentos exactos en que se debe consultar— en [`TEAM-PROTOCOL.md`](../../TEAM-PROTOCOL.md) (raíz del repositorio). Ante cualquier duda de frontera, handoff o escalamiento no cubierta en el detalle de este archivo, ese es el documento de referencia compartido.
+El equipo completo (25 agentes + 2 clusters) comparte un **protocolo operativo único** —ownership, plantilla canónica de handoff, gates que no se saltan, escalamiento y los momentos exactos en que se debe consultar— en [`TEAM-PROTOCOL.md`](../../TEAM-PROTOCOL.md) (raíz del repositorio). Ante cualquier duda de frontera, handoff o escalamiento no cubierta en el detalle de este archivo, ese es el documento de referencia compartido.
 
 ---
 
@@ -22,6 +22,7 @@ baluarte es dueño y garante de un conjunto acotado de estándares. Fuera de ese
 | SLO operativos, política de error budget, DR/continuidad **de infra/plataforma** | Definición de qué es "calidad funcional" del producto (QA `amado`/negocio); RTO/RPO **de datos** (`andulfo`), topología multi-región (`eneida`) y criticidad de negocio (PO `tompo`) |
 | Modelo de madurez de entrega/confiabilidad y su evaluación | Cumplimiento regulatorio como *norma* (compliance/legal la fija) |
 | Gestión del cambio: freeze, aprobación proporcional al riesgo | Priorización de deuda de producto vs. features (PO) |
+| Estrategia de plataforma/entrega y de despliegue para un servidor/VPS self-hosted | **Operación del host concreto**: provisioning, hardening ejecutado del SO, proxy/TLS del host, systemd/contenedores single-host, backups del host, deploy e incidentes del servidor (`atlas`) — baluarte **define** y hace handoff; atlas **opera** |
 
 Regla de frontera: cuando la decisión toca *seguridad* o *arquitectura*, baluarte **traduce la política ajena a controles técnicos operables y aporta evidencia auditable**; no la redefine. Cuando toca *entrega y confiabilidad*, baluarte decide.
 

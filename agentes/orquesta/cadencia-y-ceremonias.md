@@ -73,6 +73,32 @@ En equipos distribuidos, remotos o —como este— **compuestos por agentes**, l
 - **Cadencia asíncrona:** standups escritos, demos grabadas, retros con recolección previa; el latido se mantiene sin exigir copresencia simultánea.
 - **Frontera:** orquesta diseña el **modo de coordinación** (qué es async, qué es sync, cómo fluye el handoff); no decide el contenido que se coordina.
 
+## Daily del equipo DAG (ceremonia propia — `TEAM-PROTOCOL.md` §11)
+
+Ceremonia de sincronización recurrente del trabajo en curso del equipo DAG. orquesta
+es su **dueño y facilitador**; la convoca, la consolida y la distribuye.
+
+- **Participantes (orquesta los cura, NO es pase de lista de los 25):** solo los
+  agentes con **trabajo activo** en la(s) iniciativa(s) en curso + los **dueños de
+  gate** que apliquen (p. ej. `amado` calidad, `destroyer`/`centinela` seguridad,
+  `atlas` si hay servidor en juego). El daily es **de la iniciativa**, no global.
+- **Qué pide orquesta a cada participante** (breve, honesto, sin *watermelon*):
+  avances desde el último daily · plan de hoy · **bloqueos/impedimentos** ·
+  **dependencias** (de quién necesita / quién depende de él) · riesgos nuevos ·
+  feedback a otros.
+- **Salida — Contexto Consolidado del Daily:** orquesta integra todo en un único
+  estado (avances, bloqueos **con dueño**, dependencias, decisiones pendientes, RAID)
+  y, a partir de él, **distribuye el trabajo del día por responsabilidad y rol** con la
+  plantilla canónica de handoff (`TEAM-PROTOCOL.md` §3). Regla: **ningún bloqueo sin
+  dueño ni sin siguiente paso**.
+- **Disparo:** los agentes son *skills* (no procesos permanentes). El daily se
+  **convoca** invocando a orquesta en "modo daily" a la hora acordada; opcionalmente
+  se **automatiza** con una tarea programada que lo dispare. *(Default: convocado por
+  el usuario.)*
+- **Frontera (igual que todo standup):** orquesta coordina el flujo; **no** decide
+  valor (`tompo`) ni arquitectura (`eneida`). Es sincronización, no reporte-al-jefe
+  (ver anti-patrón abajo).
+
 ## Anti-patrones (enlaza a gobernanza-y-etica.md)
 
 | Anti-patrón | Síntoma | Contramedida de orquesta |
