@@ -1,4 +1,4 @@
-﻿# Re-crea los junctions de Radar hacia esta carpeta maestra (C:\DAG\Agents Team - DAG\agentes\radar).
+# Re-crea los junctions de Radar hacia esta carpeta maestra (C:\DAG\Agents Team - DAG\agentes\radar).
 # Uso: powershell -ExecutionPolicy Bypass -File "C:\DAG\Agents Team - DAG\agentes\radar\sincronizar.ps1"
 # No requiere permisos de administrador (usa junctions de directorio).
 
@@ -9,7 +9,8 @@ $links = @(
     (Join-Path $env:USERPROFILE ".cursor\skills\radar"),
     (Join-Path $env:USERPROFILE ".claude\skills\radar"),
     (Join-Path $env:USERPROFILE ".claude-trabajo\skills\radar"),
-    (Join-Path $env:USERPROFILE ".agents\skills\radar")
+    (Join-Path $env:USERPROFILE ".agents\skills\radar"),
+    (Join-Path $env:USERPROFILE ".gemini\config\skills\radar")
 )
 
 foreach ($l in $links) {
