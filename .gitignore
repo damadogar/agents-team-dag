@@ -9,3 +9,7 @@ _tmp_rea/
 # viaje por los junctions). La FUENTE UNICA es TEAM-PROTOCOL.md en la raiz; estas copias
 # no se versionan para no duplicar.
 agentes/*/TEAM-PROTOCOL.md
+
+# Copia generada del contrato del bus dentro de cada agente (igual que arriba: la genera
+# sincronizar.ps1 para que ./AGENT-BUS.md resuelva por el junction). FUENTE UNICA en la raiz.
+agentes/*/AGENT-BUS.md

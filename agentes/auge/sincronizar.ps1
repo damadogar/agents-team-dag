@@ -8,6 +8,10 @@ $master = "C:\DAG\Agents Team - DAG\agentes\auge"
 # para que viaje por los junctions y el agente pueda leer ./TEAM-PROTOCOL.md.
 $protocolo = Join-Path (Split-Path (Split-Path $master -Parent) -Parent) "TEAM-PROTOCOL.md"
 if (Test-Path $protocolo) { Copy-Item $protocolo (Join-Path $master "TEAM-PROTOCOL.md") -Force }
+# Copia el contrato del bus de agentes (fuente unica en la raiz) dentro de esta carpeta,
+# para que la referencia ./AGENT-BUS.md de TEAM-PROTOCOL (seccion 14) resuelva por el junction.
+$agentbus = Join-Path (Split-Path (Split-Path $master -Parent) -Parent) "AGENT-BUS.md"
+if (Test-Path $agentbus) { Copy-Item $agentbus (Join-Path $master "AGENT-BUS.md") -Force }
 
 $links = @(
     (Join-Path $env:USERPROFILE ".cursor\skills\auge"),
