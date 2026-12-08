@@ -26,6 +26,7 @@ Agents Team - DAG/
 ├── MANUAL-EQUIPO-ENTERPRISE-DAG-TEAM.md        Manual completo del equipo (filosofía, RACI, handoffs,
 │                                                anti-patrones, cómo sacarle el máximo provecho)
 ├── TEAM-PROTOCOL.md                            Protocolo operativo común del equipo
+├── AGENT-BUS.md                                Contrato del bus de agentes (coordinación multi-cliente + gobierno)
 ├── agentes/                          ← un único nivel, sin anidamiento
 │   ├── tompo/
 │   ├── orquesta/
